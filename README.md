@@ -140,6 +140,10 @@ Additional fields can be injected via `WithContext`.
 
 Log level is determined by status code, per-route configuration, or explicit mapping (see below).
 
+## Panics with gin v1.13.0 or later
+
+Since gin v1.13.0, `gin.Recovery()` adds the recovered panic to `c.Errors`. If you register it after `slog.SetLogger()`, the log message for a request that panics also includes the panic text, for example `Request with errors: Error #01: boom`.
+
 ## API
 
 ### Middleware
